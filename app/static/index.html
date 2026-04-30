@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>报销与采购审核台</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Finance Review</p>
+        <h1>报销与采购审核台</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="syncState">数据已同步</span>
+        <button id="refreshBtn" title="刷新数据">刷新</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="metrics-panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">今日处理</p>
+            <h2>审核概览</h2>
+          </div>
+        </div>
+        <div id="metricsGrid" class="metrics-grid"></div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel request-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">待处理</p>
+              <h2>申请列表</h2>
+            </div>
+          </div>
+          <div id="requestList" class="request-list"></div>
+
+          <details class="new-request" open>
+            <summary>新增申请</summary>
+            <form id="requestForm" class="request-form">
+              <div class="form-row">
+                <label>类型
+                  <select name="request_type">
+                    <option value="expense">报销</option>
+                    <option value="procurement">采购</option>
+                  </select>
+                </label>
+                <label>部门
+                  <select name="department">
+                    <option>Engineering</option>
+                    <option>Sales</option>
+                    <option>Operations</option>
+                    <option>Finance</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row">
+                <label>类别
+                  <select name="category">
+                    <option>Software</option>
+                    <option>Meals</option>
+                    <option>Travel</option>
+                    <option>Equipment</option>
+                  </select>
+                </label>
+                <label>金额
+                  <input name="amount" type="number" min="1" value="6400" />
+                </label>
+              </div>
+              <div class="form-row">
+                <label>供应商
+                  <select name="supplier_id">
+                    <option value="S-APPROVED">S-APPROVED</option>
+                    <option value="S-TRAVEL">S-TRAVEL</option>
+                    <option value="S-REVIEW">S-REVIEW</option>
+                    <option value="S-BLOCKED">S-BLOCKED</option>
+                  </select>
+                </label>
+                <label>发票号
+                  <input name="invoice_id" value="INV-DEMO-001" />
+                </label>
+              </div>
+              <label>用途说明
+                <input name="description" value="API monitoring platform" />
+              </label>
+              <div class="check-row">
+                <label><input name="has_receipt" type="checkbox" checked /> 已上传票据</label>
+                <label><input name="has_contract" type="checkbox" /> 已上传合同</label>
+              </div>
+              <button type="submit">提交申请</button>
+            </form>
+          </details>
+        </aside>
+
+        <section class="review-column">
+          <section class="panel decision-panel">
+            <div class="panel-heading horizontal">
+              <div>
+                <p class="section-label">当前申请</p>
+                <h2 id="selectedTitle">请选择申请</h2>
+              </div>
+              <button id="reviewBtn" disabled>开始审核</button>
+            </div>
+
+            <div id="decisionSummary" class="decision-empty">
+              从左侧选择一条申请后开始审核。
+            </div>
+
+            <div id="approvalBox" class="approval-box hidden">
+              <input id="approvalNote" value="已复核材料和政策依据，确认处理。" />
+              <button id="approveBtn">通过</button>
+              <button id="rejectBtn" class="danger">拒绝</button>
+            </div>
+          </section>
+
+          <section class="panel trace-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="section-label">留痕</p>
+                <h2>处理记录</h2>
+              </div>
+            </div>
+            <div id="traceList" class="trace-list empty-list">暂无处理记录。</div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
